@@ -29,7 +29,10 @@ class ScanResult extends Equatable {
     if (type == 'fuel_order' || payload != null) {
       return ScanResult(
         order: OrderModel.fromJson(
-          JsonValues.object(payload ?? data),
+          {
+            ...JsonValues.object(payload ?? data),
+            if (isShort) 'is_short_order': true,
+          },
           OrderGroup.fuel,
           lang,
         ),
@@ -40,7 +43,7 @@ class ScanResult extends Equatable {
     final fuel =
         data['fuel_info'] ?? v['fuel_info'] ?? data['fuels'] ?? v['fuels'];
     return ScanResult(
-      vehicle: v.isEmpty ? data : v,
+      vehicle: {...data, ...v},
       drivers: JsonValues.rows(data['drivers'] ?? v['drivers']),
       fuels: fuel is Map && fuel['data'] == null
           ? [JsonValues.object(fuel)]

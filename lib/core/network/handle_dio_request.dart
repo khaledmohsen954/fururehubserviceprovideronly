@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/services.dart';
@@ -37,6 +39,10 @@ Future<Either<Failure, T>> handleDioRequest<T>(
       _ => AppLocaleKey.requestFailed,
     };
     return Left(Failure(key, statusCode: code));
+  } on Failure catch (e) {
+    return Left(e);
+  } on FileSystemException {
+    return const Left(Failure(AppLocaleKey.evidenceRejected));
   } on PlatformException {
     return const Left(Failure(AppLocaleKey.requestFailed));
   } on FormatException {

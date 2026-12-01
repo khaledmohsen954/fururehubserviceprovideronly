@@ -1,11 +1,19 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:futurehube/core/custom_widgets/custom_button.dart';
 import 'package:futurehube/core/locale/app_locale_key.dart';
+import 'package:futurehube/core/routes/routes_name.dart';
+import 'package:futurehube/core/services/services_locator.dart';
 import 'package:futurehube/core/theme/app_text_style.dart';
+import 'package:futurehube/core/utils/navigator_methods.dart';
 import 'package:gap/gap.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../data/model/order_model.dart';
+import '../../../execution/fulfilment/presentation/cubit/fulfilment_cubit.dart';
+
+import '../../cubit/order_details_cubit.dart';
 
 class OrderInfo extends StatelessWidget {
   const OrderInfo(this.order, {super.key});
@@ -38,6 +46,31 @@ class OrderInfo extends StatelessWidget {
             title: Text(e.key.tr(), style: AppTextStyle.textG14R(c)),
             subtitle: Text(e.value!, style: AppTextStyle.textD16B(c)),
           ),
+        BlocProvider(
+          create: (_) => sl<FulfilmentCubit>(param1: o)..initialize(),
+          child: BlocBuilder<FulfilmentCubit, FulfilmentState>(
+            builder: (c, s) {
+              if ([FulfilStep.readOnly, FulfilStep.checking].contains(s.step)) {
+                return const SizedBox.shrink();
+              }
+              return CustomButton(
+                label:
+                    (s.step == FulfilStep.pump
+                            ? AppLocaleKey.uploadPump
+                            : AppLocaleKey.continueOrder)
+                        .tr(),
+                onPressed: () async {
+                  final details = c.read<OrderDetailsCubit>();
+                  await NavigatorMethods.pushNamed(
+                    RoutesName.fulfil,
+                    arguments: o,
+                  );
+                  if (!details.isClosed) await details.load(o);
+                },
+              );
+            },
+          ),
+        ),
       ],
     );
   }

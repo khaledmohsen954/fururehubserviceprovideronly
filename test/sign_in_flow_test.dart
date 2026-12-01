@@ -7,10 +7,12 @@ import 'package:futurehube/core/locale/app_locales.dart';
 import 'package:futurehube/core/network/end_points.dart';
 import 'package:futurehube/core/services/services_locator.dart';
 import 'package:futurehube/core/services/session_storage.dart';
+import 'package:futurehube/layout/service_provider/orders/execution/fulfilment/data/repo/pump_journal.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'auth_test.dart' show jsonBody;
 import 'foundation_test.dart' show Adapter, MemorySession;
+import 'order_execution_test.dart' show MemoryPumpJournal;
 import 'welcome_test.dart' show TestTranslations;
 
 void main() {
@@ -24,6 +26,8 @@ void main() {
     (tester) async {
       final storage = MemorySession()..token = null;
       configureDependencies(language: () => 'en', onExpired: () {});
+      await sl.unregister<PumpJournal>();
+      sl.registerSingleton<PumpJournal>(MemoryPumpJournal());
       await sl.unregister<SessionStorage>();
       sl.registerSingleton<SessionStorage>(storage);
       sl<Dio>().httpClientAdapter = Adapter(
@@ -68,6 +72,9 @@ void main() {
               {'fuel_name': '91', 'total_quantity': 20, 'total_price': 50},
             ],
           }, 200),
+          '${EndPoints.fuelOrders}/receive-order' => jsonBody({
+            'success': true,
+          }, 200),
           EndPoints.logout => jsonBody({}, 200),
           _ => throw StateError(r.path),
         },
@@ -99,6 +106,19 @@ void main() {
       await tester.tap(find.text('Order FH-TEST'));
       await tester.pumpAndSettle();
       expect(find.text('Order details'), findsOneWidget);
+      final next = find.text('Continue order');
+      await tester.scrollUntilVisible(
+        next,
+        200,
+        scrollable: find.byType(Scrollable).last,
+      );
+      await tester.tap(next);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Receive order'));
+      await tester.pumpAndSettle();
+      expect(find.text('Photograph vehicle plate'), findsWidgets);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
       await tester.pageBack();
       await tester.pumpAndSettle();
       await tester.tap(find.text('Reports').last);

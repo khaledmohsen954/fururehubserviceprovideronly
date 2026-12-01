@@ -21,7 +21,7 @@ class CodeReader extends StatefulWidget {
 
 class _ReaderState extends State<CodeReader> {
   final text = TextEditingController();
-  bool camera = true;
+  bool camera = true, vehicleOnly = false;
   @override
   void dispose() {
     text.dispose();
@@ -39,6 +39,7 @@ class _ReaderState extends State<CodeReader> {
     });
     cubit.lookup(
       value,
+      vehicleOnly: vehicleOnly,
       onResolved: (r) {
         if (!mounted) return;
         final o = r.order;
@@ -72,6 +73,18 @@ class _ReaderState extends State<CodeReader> {
           onSelectionChanged: s.result.isLoading
               ? null
               : (v) => setState(() => camera = v.single),
+        ),
+        SwitchListTile.adaptive(
+          value: vehicleOnly,
+          onChanged: s.result.isLoading
+              ? null
+              : (v) => setState(() => vehicleOnly = v),
+          title: Text(
+            (vehicleOnly
+                    ? AppLocaleKey.existingVehicleQR
+                    : AppLocaleKey.generalQR)
+                .tr(),
+          ),
         ),
         Gap(18.h),
         if (camera)

@@ -45,7 +45,14 @@ class OrdersRepoImpl implements OrdersRepo {
         );
         final j = JsonValues.envelope(raw);
         return OrderModel.fromJson(
-          JsonValues.object(j['order'] ?? j),
+          {
+            if (summary.shortOrder) 'is_short_order': true,
+            if (summary.reference != null)
+              'reference_number': summary.reference,
+            if (summary.vehicleId != null) 'vehicle_id': summary.vehicleId,
+            if (summary.id != null) 'id': summary.id,
+            ...JsonValues.object(j['order'] ?? j['fuel_order'] ?? j),
+          },
           summary.group,
           language(),
         );

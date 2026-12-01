@@ -8,7 +8,12 @@ import '../../layout/global/auth/presentation/cubit/auth_cubit.dart';
 import '../../layout/global/settings/presentation/cubit/language_cubit.dart';
 import '../../layout/service_provider/home/data/repo/branches_repo.dart';
 import '../../layout/service_provider/home/presentation/cubit/home_cubit.dart';
+import '../../layout/service_provider/orders/data/model/order_model.dart';
 import '../../layout/service_provider/orders/data/repo/orders_repo.dart';
+import '../../layout/service_provider/orders/execution/fulfilment/data/repo/execution_repo.dart';
+import '../../layout/service_provider/orders/execution/fulfilment/data/repo/pump_journal.dart';
+import '../../layout/service_provider/orders/execution/fulfilment/presentation/cubit/create_fuel_cubit.dart';
+import '../../layout/service_provider/orders/execution/fulfilment/presentation/cubit/fulfilment_cubit.dart';
 import '../../layout/service_provider/orders/execution/scan/data/repo/scan_repo.dart';
 import '../../layout/service_provider/orders/execution/scan/presentation/cubit/scan_cubit.dart';
 import '../../layout/service_provider/orders/presentation/cubit/order_details_cubit.dart';
@@ -31,6 +36,18 @@ void configureDependencies({
   sl.registerLazySingleton<OrdersRepo>(() => OrdersRepoImpl(sl(), language));
   sl.registerLazySingleton<ReportsRepo>(() => ReportsRepoImpl(sl(), language));
   sl.registerFactory<HomeCubit>(() => HomeCubit(sl(), sl()));
+  sl.registerLazySingleton<ExecutionRepo>(() => ExecutionRepo(sl(), language));
+  sl.registerFactory<CreateFuelCubit>(() => CreateFuelCubit(sl()));
+  sl.registerFactory<PumpJournal>(() {
+    final user = sl<AuthRepo>().current!;
+    return SecurePumpJournal(
+      const FlutterSecureStorage(),
+      user.id ?? user.phone ?? user.name!,
+    );
+  });
+  sl.registerFactoryParam<FulfilmentCubit, OrderModel, void>(
+    (order, _) => FulfilmentCubit(sl(), sl(), order),
+  );
   sl.registerFactory<OrdersCubit>(() => OrdersCubit(sl()));
   sl.registerFactory<OrderDetailsCubit>(() => OrderDetailsCubit(sl()));
   sl.registerFactory<ReportsCubit>(() => ReportsCubit(sl()));

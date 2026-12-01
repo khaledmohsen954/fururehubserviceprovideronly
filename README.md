@@ -11,6 +11,10 @@ The v2 authentication flow validates Saudi mobile numbers locally, signs in with
 
 The authenticated workspace has Home, Orders, Reports and More tabs. Home loads assigned branches and recent fuel orders. Orders supports paginated fuel, product and service lists, pending status filtering, pull-to-refresh and live order details. Reports requests daily fuel/service totals or the employee product-order report for the selected period. Scanning a QR or typing its code opens a matching fuel order or shows the vehicle, assigned drivers and fuel details returned by v2.
 
+Attendants can create fuel orders after choosing an assigned driver, compatible fuel and quantity or price. Fuel, product and service orders support receipt, cancellation, completion code delivery and OTP confirmation. The normal fuel flow checks the vehicle plate before OTP, then uploads the original pump photo and a separately timestamped copy. If the upload fails, the attendant can reopen that order and retry the photo independently of completion.
+
+The collection supplies request shapes and no authenticated response examples. Odometer checks run when requested by vehicle flags. The v2 creation body carries only driver, vehicle, fuel, quantity and total price. Short orders can be created, while reference-only completion awaits confirmation of its v2 contract. Account activation/recovery, profile changes, notifications, support, account deletion and an NFC tag encoding are outside the supplied collection. No credentials are stored in the repository.
+
 ## Run
 
 Use Flutter **3.50.1** with its bundled Dart **3.14.0**. The SDK version is pinned in `.fvmrc` and dependencies in `pubspec.lock`.

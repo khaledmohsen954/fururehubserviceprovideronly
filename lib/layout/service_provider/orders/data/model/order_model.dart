@@ -28,6 +28,8 @@ class OrderModel extends Equatable {
     this.branchId,
     this.shortOrder = false,
     this.vehicleId,
+    this.pumpOutstanding = false,
+    this.hasPumpProof = false,
   });
   final OrderGroup group;
   final String? id,
@@ -40,7 +42,7 @@ class OrderModel extends Equatable {
       vehicleId;
   final num? quantity, total;
   final DateTime? created;
-  final bool shortOrder;
+  final bool shortOrder, pumpOutstanding, hasPumpProof;
   factory OrderModel.fromJson(JsonMap j, OrderGroup group, String lang) {
     final v = JsonValues.object(j['vehicle'] ?? j['car']);
     final fuel = JsonValues.object(j['fuel']);
@@ -74,6 +76,16 @@ class OrderModel extends Equatable {
         j['branch_id'] ?? JsonValues.object(j['branch'])['id'],
       ),
       vehicleId: JsonValues.text(j['vehicle_id'] ?? v['id']),
+      hasPumpProof:
+          JsonValues.text(j['pump_image'] ?? j['pump_image_url']) != null,
+      pumpOutstanding:
+          JsonValues.flag(j['requires_pump_image']) &&
+          (j['pump_image'] ?? j['pump_image_url']) == null &&
+          ([
+                'completed',
+                'finished',
+              ].contains(JsonValues.text(j['status'])?.toLowerCase()) ||
+              JsonValues.flag(j['is_completed'])),
       shortOrder:
           JsonValues.flag(j['is_short_order']) ||
           JsonValues.flag(v['is_short_order']),
@@ -81,6 +93,24 @@ class OrderModel extends Equatable {
     if (o.id == null && o.reference == null) throw const FormatException();
     return o;
   }
+  bool get isReceived => [status, statusLabel].any(
+    (v) => [
+      'received',
+      'in_progress',
+      'in progress',
+      'مستلم',
+      'تم الاستلام',
+      'قيد التنفيذ',
+    ].contains(v?.trim().toLowerCase()),
+  );
+  bool get isCancelled => [status, statusLabel].any(
+    (v) => [
+      'cancelled',
+      'canceled',
+      'ملغي',
+      'ملغى',
+    ].contains(v?.trim().toLowerCase()),
+  );
   bool get isPending => status == '0' || status?.toLowerCase() == 'pending';
   @override
   List<Object?> get props => [
@@ -97,6 +127,8 @@ class OrderModel extends Equatable {
     branchId,
     shortOrder,
     vehicleId,
+    hasPumpProof,
+    pumpOutstanding,
   ];
 }
 
