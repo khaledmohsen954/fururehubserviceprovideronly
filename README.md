@@ -39,4 +39,4 @@ The base origin is taken from the supplied Service Provider v2 Postman collectio
 
 ## Mobile checks
 
-GitHub Actions runs analysis and tests, builds a debug APK and compiles the iOS simulator app. Local iOS builds require macOS and Xcode.
+GitHub Actions runs analysis and tests, builds the debug APK and iOS simulator app, and launches both on virtual devices. The Android smoke check waits for the Arabic sign-in action on the welcome screen. The run artifacts contain the installable Android debug APK and a startup screenshot for each platform. Local iOS builds require macOS and Xcode.

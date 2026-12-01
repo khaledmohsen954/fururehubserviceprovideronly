@@ -32,3 +32,31 @@ jobs:
         run: flutter build apk --debug --no-pub
       - if: matrix.target == 'ios'
         run: flutter build ios --simulator --debug --no-pub
+      - name: Save installable Android test build
+        if: matrix.target == 'android'
+        uses: actions/upload-artifact@v7
+        with:
+          name: FutureHub-Provider-Android-debug
+          path: build/app/outputs/flutter-apk/app-debug.apk
+          if-no-files-found: error
+      - name: Enable emulator acceleration
+        if: matrix.target == 'android'
+        run: sudo setfacl -m "u:$(id -un):rw" /dev/kvm
+      - name: Launch Android app and check the sign-in action
+        if: matrix.target == 'android'
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          script: bash tool/smoke_android.sh
+      - name: Launch iOS app on an iPhone simulator
+        if: matrix.target == 'ios'
+        run: bash tool/smoke_ios.sh
+      - name: Save simulator screenshot
+        uses: actions/upload-artifact@v7
+        with:
+          name: welcome-${{ matrix.target }}
+          path: ${{ matrix.target }}-welcome.png
+          if-no-files-found: error
