@@ -1,15 +1,16 @@
-import 'dart:ui' as ui;
 import 'dart:convert';
 import 'dart:io';
+import 'dart:ui' as ui;
 
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:futurehube/app.dart';
 import 'package:futurehube/core/locale/app_locales.dart';
+import 'package:futurehube/core/routes/routes_name.dart';
 import 'package:futurehube/core/services/services_locator.dart';
 import 'package:futurehube/layout/global/welcome/presentation/view/welcome_screen.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class TestTranslations extends AssetLoader {
   const TestTranslations();
@@ -48,7 +49,7 @@ void main() {
             saveLocale: false,
             path: AppLocales.directory,
             assetLoader: const TestTranslations(),
-            child: const FutureHubeApp(),
+            child: const FutureHubeApp(initialRoute: RoutesName.welcome),
           ),
         );
         await tester.pumpAndSettle();

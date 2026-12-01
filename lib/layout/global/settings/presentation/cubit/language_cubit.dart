@@ -1,9 +1,9 @@
+import 'package:equatable/equatable.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:equatable/equatable.dart';
-import 'package:futurehube/core/network/status_state.dart';
 import 'package:futurehube/core/error/failure.dart';
 import 'package:futurehube/core/locale/app_locale_key.dart';
+import 'package:futurehube/core/network/status_state.dart';
 
 part 'language_state.dart';
 

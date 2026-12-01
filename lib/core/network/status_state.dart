@@ -16,6 +16,7 @@ class StatusState<T> extends Equatable {
   final T? data;
   final Failure? error;
   bool get isLoading => status == RequestStatus.loading;
+
   @override
   List<Object?> get props => [status, data, error];
 }

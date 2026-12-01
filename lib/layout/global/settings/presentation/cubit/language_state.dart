@@ -5,6 +5,7 @@ class LanguageState extends Equatable {
   final StatusState<Locale> setting;
   LanguageState copyWith({StatusState<Locale>? setting}) =>
       LanguageState(setting: setting ?? this.setting);
+
   @override
   List<Object?> get props => [setting];
 }

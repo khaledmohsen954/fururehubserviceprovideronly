@@ -1,10 +1,11 @@
-import '../../layout/global/settings/presentation/cubit/language_cubit.dart';
-
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:dio/dio.dart';
-import 'package:get_it/get_it.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:get_it/get_it.dart';
 
+import '../../layout/global/auth/data/repo/auth_repo.dart';
+import '../../layout/global/auth/presentation/cubit/auth_cubit.dart';
+import '../../layout/global/settings/presentation/cubit/language_cubit.dart';
 import '../network/api_consumer.dart';
 import '../network/end_points.dart';
 import 'session_storage.dart';
@@ -14,6 +15,8 @@ void configureDependencies({
   required String Function() language,
   required void Function() onExpired,
 }) {
+  sl.registerLazySingleton<AuthRepo>(() => AuthRepoImpl(sl(), sl(), language));
+  sl.registerFactory<AuthCubit>(() => AuthCubit(sl()));
   sl.registerFactory<LanguageCubit>(LanguageCubit.new);
   sl.registerLazySingleton<Connectivity>(Connectivity.new);
   sl.registerLazySingleton<SessionStorage>(

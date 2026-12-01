@@ -34,6 +34,7 @@ class SessionInterceptor extends Interceptor {
   final String Function() language;
   final void Function() onExpired;
   static const auth = 'requiresAuth';
+
   @override
   void onRequest(
     RequestOptions options,
@@ -64,6 +65,7 @@ class SessionInterceptor extends Interceptor {
 
   @override
   void onError(DioException err, ErrorInterceptorHandler handler) async {
+    // A delayed 401 must never invalidate a newer sign-in.
     final sent = err.requestOptions.headers['Authorization'];
     try {
       if (err.response?.statusCode == 401 &&

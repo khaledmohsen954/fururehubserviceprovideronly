@@ -21,5 +21,20 @@
   "notFound": "Page unavailable",
   "back": "Back",
   "requestCancelled": "Request cancelled",
-  "otpError": "Enter the six-digit verification code."
+  "otpError": "Enter the six-digit verification code.",
+  "signIn": "Sign in",
+  "next": "Next",
+  "welcomeBack": "Welcome back!",
+  "enterMobile": "Enter your mobile number",
+  "mobile": "Mobile number",
+  "password": "Password",
+  "enterPassword": "Enter your password",
+  "chooseAccount": "Choose your account",
+  "invalidMobile": "Enter a Saudi mobile number starting with 05 (10 digits).",
+  "profile": "My account",
+  "company": "Company",
+  "signOut": "Sign out",
+  "name": "Name",
+  "confirmSignOut": "Sign out of this account?",
+  "invalidCredentials": "Check your mobile number and password."
 }

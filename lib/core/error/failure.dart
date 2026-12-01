@@ -5,6 +5,7 @@ class Failure extends Equatable {
   final String errMessage;
   final bool serverText;
   final int? statusCode;
+
   @override
   List<Object?> get props => [errMessage, serverText, statusCode];
 }

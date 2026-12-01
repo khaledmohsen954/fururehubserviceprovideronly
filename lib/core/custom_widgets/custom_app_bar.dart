@@ -11,8 +11,10 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   });
   final String titleText;
   final List<Widget>? actions;
+
   @override
   Size get preferredSize => const Size.fromHeight(kToolbarHeight);
+
   @override
   Widget build(BuildContext c) => AppBar(
     title: Text(titleText, style: AppTextStyle.textD16B(c)),

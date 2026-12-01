@@ -3,9 +3,10 @@ import 'package:flutter/widgets.dart';
 
 import 'app.dart';
 import 'core/locale/app_locales.dart';
+import 'core/routes/routes_name.dart';
 import 'core/services/services_locator.dart';
 import 'core/utils/navigator_methods.dart';
-import 'core/routes/routes_name.dart';
+import 'layout/global/auth/data/repo/auth_repo.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -16,8 +17,9 @@ Future<void> main() async {
       return c == null ? AppLocales.arabic.languageCode : c.locale.languageCode;
     },
     onExpired: () {
+      sl<AuthRepo>().forgetProfile();
       if (NavigatorMethods.key.currentState != null) {
-        NavigatorMethods.pushNamedAndRemoveUntil(RoutesName.welcome);
+        NavigatorMethods.pushNamedAndRemoveUntil(RoutesName.login);
       }
     },
   );

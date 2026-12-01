@@ -1,7 +1,7 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:gap/gap.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:gap/gap.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../locale/app_locale_key.dart';
 import '../network/status_state.dart';
@@ -11,6 +11,7 @@ import 'custom_loading.dart';
 class NoDataWidget extends StatelessWidget {
   const NoDataWidget({super.key, this.message});
   final String? message;
+
   @override
   Widget build(BuildContext c) => Center(
     child: Text(
@@ -29,6 +30,7 @@ class ExceptionWidget extends StatelessWidget {
   });
   final String message;
   final VoidCallback onRetry;
+
   @override
   Widget build(BuildContext c) => Center(
     child: Padding(
@@ -52,6 +54,7 @@ class ExceptionWidget extends StatelessWidget {
 class OfflineWidget extends StatelessWidget {
   const OfflineWidget({super.key, required this.onRetry});
   final VoidCallback onRetry;
+
   @override
   Widget build(BuildContext context) =>
       ExceptionWidget(message: AppLocaleKey.offline.tr(), onRetry: onRetry);
@@ -69,6 +72,7 @@ class ApiResponseWidget<T> extends StatelessWidget {
   final VoidCallback onRetry;
   final Widget Function(T data) builder;
   final bool Function(T data)? isEmpty;
+
   @override
   Widget build(BuildContext c) {
     switch (state.status) {

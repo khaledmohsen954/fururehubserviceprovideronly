@@ -2,11 +2,12 @@
 
 Flutter application for Future Hub service-station attendants on Android and iOS.
 
-## Checkpoint 1
+## Implemented checkpoints
 
 The app opens on the welcome screen using the provider design from Figma. The language selector switches between Arabic, English and Urdu, applies the reading direction and remembers the selection. Arabic is the first-launch default.
 
-The foundation includes named routes, GetIt dependency injection, a Cubit with Equatable state for language changes, responsive theme tokens, form and OTP fields, and shared loading, empty, error and retry widgets. Authentication and order execution are subsequent checkpoints.
+The foundation includes named routes, GetIt dependency injection, a Cubit with Equatable state for language changes, responsive theme tokens, form and OTP fields, and shared loading, empty, error and retry widgets.
+The v2 authentication flow validates Saudi mobile numbers locally, signs in with the mobile number and password, stores the Sanctum token, and loads the employee profile. It restores existing sessions, supports selecting a provider account if the server offers choices, and clears the token at sign-out. First-login activation and password recovery require the additional backend contract.
 
 ## Run
 
@@ -21,7 +22,7 @@ flutter run
 
 ## API configuration
 
-The base origin is taken from the supplied Service Provider v2 Postman collection. To run against an authorized staging environment, pass its HTTPS origin with `--dart-define=FUTUREHUBE_API_ORIGIN=https://your-staging-host.example`. The client appends `/api/v2/service-providers/`, sends the selected language, and attaches a token from secure storage on authenticated requests. On a 401 response it invalidates only the session that made that request. The welcome screen makes no live calls.
+The base origin is taken from the supplied Service Provider v2 Postman collection. To run against an authorized staging environment, pass its HTTPS origin with `--dart-define=FUTUREHUBE_API_ORIGIN=https://your-staging-host.example`. The client appends `/api/v2/service-providers/`, sends the selected language, and attaches a token from secure storage on authenticated requests. On a 401 response it invalidates only the session that made that request. At startup, the app requests the employee profile only when a stored token exists.
 
 ## Structure
 

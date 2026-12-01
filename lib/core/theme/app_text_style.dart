@@ -1,9 +1,12 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'app_color.dart';
 
 abstract final class AppTextStyle {
+  static TextStyle inverseHeading(BuildContext context) =>
+      headline(context)
+          .copyWith(color: Theme.of(context).colorScheme.onPrimary);
   static TextStyle textD16B(BuildContext c) =>
       Theme.of(c).textTheme.titleMedium!.copyWith(
         fontSize: 16.sp.clamp(15.0, 22.0),

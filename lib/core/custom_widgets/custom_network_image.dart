@@ -7,6 +7,7 @@ class CustomNetworkImage extends StatelessWidget {
   const CustomNetworkImage({super.key, required this.url, required this.size});
   final String? url;
   final double size;
+
   @override
   Widget build(BuildContext context) {
     Widget fallback() => Image.asset(AppImages.mark, width: size, height: size);

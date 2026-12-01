@@ -14,6 +14,7 @@ class CustomButton extends StatelessWidget {
   final String label;
   final VoidCallback? onPressed;
   final StatusState<dynamic>? cubitState;
+
   @override
   Widget build(BuildContext c) {
     final busy = cubitState?.isLoading ?? false;

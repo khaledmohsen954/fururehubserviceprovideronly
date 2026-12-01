@@ -1,5 +1,5 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 
 class CustomFormField extends StatelessWidget {
   const CustomFormField({
@@ -23,6 +23,7 @@ class CustomFormField extends StatelessWidget {
   final List<TextInputFormatter>? inputFormatters;
   final int? maxLength;
   final Iterable<String>? autofillHints;
+
   @override
   Widget build(BuildContext c) => TextFormField(
     controller: controller,

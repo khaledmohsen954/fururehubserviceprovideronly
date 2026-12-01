@@ -22,11 +22,14 @@ class SecureSessionStorage implements SessionStorage {
 
   @override
   Future<String?> read() => _ordered(() => _storage.read(key: _key));
+
   @override
   Future<void> save(String token) =>
       _ordered(() => _storage.write(key: _key, value: token));
+
   @override
   Future<void> clear() => _ordered(() => _storage.delete(key: _key));
+
   @override
   Future<bool> clearIfCurrent(String token) => _ordered(() async {
     if (await _storage.read(key: _key) != token) return false;

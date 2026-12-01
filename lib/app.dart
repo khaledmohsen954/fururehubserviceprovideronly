@@ -1,6 +1,6 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'core/locale/app_locale_key.dart';
 import 'core/routes/app_routers.dart';
@@ -10,7 +10,9 @@ import 'core/utils/feedback_methods.dart';
 import 'core/utils/navigator_methods.dart';
 
 class FutureHubeApp extends StatelessWidget {
-  const FutureHubeApp({super.key});
+  const FutureHubeApp({super.key, this.initialRoute = RoutesName.splash});
+  final String initialRoute;
+
   @override
   Widget build(BuildContext context) {
     final locale = context.locale;
@@ -30,7 +32,10 @@ class FutureHubeApp extends StatelessWidget {
           ...context.localizationDelegates,
         ],
         theme: AppTheme.light(locale),
-        initialRoute: RoutesName.welcome,
+        initialRoute: initialRoute,
+        onGenerateInitialRoutes: (route) => [
+          AppRouters.onGenerateRoute(RouteSettings(name: route)),
+        ],
         onGenerateRoute: AppRouters.onGenerateRoute,
       ),
     );

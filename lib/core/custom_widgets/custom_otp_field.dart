@@ -1,6 +1,6 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:easy_localization/easy_localization.dart';
 
 import '../locale/app_locale_key.dart';
 import '../utils/validators.dart';
@@ -10,6 +10,7 @@ class CustomOtpField extends StatelessWidget {
   const CustomOtpField({super.key, required this.controller, this.onChanged});
   final TextEditingController controller;
   final ValueChanged<String>? onChanged;
+
   @override
   Widget build(BuildContext c) => CustomFormField(
     label: AppLocaleKey.otp.tr(),

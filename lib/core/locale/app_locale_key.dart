@@ -22,4 +22,19 @@ abstract final class AppLocaleKey {
   static const back = 'back';
   static const requestCancelled = 'requestCancelled';
   static const otpError = 'otpError';
+  static const signIn = 'signIn';
+  static const next = 'next';
+  static const welcomeBack = 'welcomeBack';
+  static const enterMobile = 'enterMobile';
+  static const mobile = 'mobile';
+  static const password = 'password';
+  static const enterPassword = 'enterPassword';
+  static const chooseAccount = 'chooseAccount';
+  static const invalidMobile = 'invalidMobile';
+  static const profile = 'profile';
+  static const company = 'company';
+  static const signOut = 'signOut';
+  static const name = 'name';
+  static const confirmSignOut = 'confirmSignOut';
+  static const invalidCredentials = 'invalidCredentials';
 }
