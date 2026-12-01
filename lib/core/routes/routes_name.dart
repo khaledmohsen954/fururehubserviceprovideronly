@@ -3,5 +3,7 @@ abstract final class RoutesName {
       welcome = '/welcome',
       login = '/login',
       account = '/account';
+  static const scan = '/scan', vehicle = '/vehicle';
+  static const orderDetails = '/order-details';
   static const language = '/language';
 }

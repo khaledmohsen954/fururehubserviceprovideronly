@@ -9,6 +9,8 @@ The app opens on the welcome screen using the provider design from Figma. The la
 The foundation includes named routes, GetIt dependency injection, a Cubit with Equatable state for language changes, responsive theme tokens, form and OTP fields, and shared loading, empty, error and retry widgets.
 The v2 authentication flow validates Saudi mobile numbers locally, signs in with the mobile number and password, stores the Sanctum token, and loads the employee profile. It restores existing sessions, supports selecting a provider account if the server offers choices, and clears the token at sign-out. First-login activation and password recovery require the additional backend contract.
 
+The authenticated workspace has Home, Orders, Reports and More tabs. Home loads assigned branches and recent fuel orders. Orders supports paginated fuel, product and service lists, pending status filtering, pull-to-refresh and live order details. Reports requests daily fuel/service totals or the employee product-order report for the selected period. Scanning a QR or typing its code opens a matching fuel order or shows the vehicle, assigned drivers and fuel details returned by v2.
+
 ## Run
 
 Use Flutter **3.50.1** with its bundled Dart **3.14.0**. The SDK version is pinned in `.fvmrc` and dependencies in `pubspec.lock`.

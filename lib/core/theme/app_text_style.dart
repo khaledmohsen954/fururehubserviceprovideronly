@@ -4,6 +4,13 @@ import 'package:material_ui/material_ui.dart';
 import 'app_color.dart';
 
 abstract final class AppTextStyle {
+  static TextStyle navLabel(BuildContext c, {required bool selected}) =>
+      onBrand(c).copyWith(
+        fontSize: 11.sp.clamp(11.0, 15.0),
+        fontWeight: selected ? FontWeight.w700 : FontWeight.w400,
+      );
+  static TextStyle onBrand(BuildContext c) =>
+      textG14R(c).copyWith(color: Theme.of(c).colorScheme.onPrimary);
   static TextStyle inverseHeading(BuildContext context) =>
       headline(context)
           .copyWith(color: Theme.of(context).colorScheme.onPrimary);

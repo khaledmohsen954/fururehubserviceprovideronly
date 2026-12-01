@@ -34,6 +34,40 @@ void main() {
           EndPoints.profile => jsonBody({
             'data': {'id': 1, 'name': 'Test attendant', 'mobile': '0500000000'},
           }, 200),
+          EndPoints.branches => jsonBody({
+            'data': [
+              {'id': 1, 'name': 'Riyadh station'},
+            ],
+          }, 200),
+          EndPoints.fuelOrders => jsonBody({
+            'data': {
+              'data': [
+                {
+                  'id': 123,
+                  'reference_number': 'FH-TEST',
+                  'total_price': 50,
+                  'quantity': 20,
+                  'status': 0,
+                },
+              ],
+              'current_page': 1,
+              'last_page': 1,
+            },
+          }, 200),
+          '${EndPoints.fuelOrders}/123' => jsonBody({
+            'data': {
+              'id': 123,
+              'reference_number': 'FH-TEST',
+              'total_price': 50,
+              'quantity': 20,
+              'status': 0,
+            },
+          }, 200),
+          EndPoints.fuelDayReport => jsonBody({
+            'data': [
+              {'fuel_name': '91', 'total_quantity': 20, 'total_price': 50},
+            ],
+          }, 200),
           EndPoints.logout => jsonBody({}, 200),
           _ => throw StateError(r.path),
         },
@@ -60,6 +94,18 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Test attendant'), findsOneWidget);
       expect(storage.token, 'widget-test-token');
+      await tester.tap(find.text('View all'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Order FH-TEST'));
+      await tester.pumpAndSettle();
+      expect(find.text('Order details'), findsOneWidget);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Reports').last);
+      await tester.pumpAndSettle();
+      expect(find.text('91'), findsOneWidget);
+      await tester.tap(find.text('More').last);
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Sign out'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Sign out').last);

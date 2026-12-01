@@ -25,6 +25,7 @@ abstract final class EndPoints {
       scanVehicle = 'scan-vehicle-qrcode',
       fuelOrders = 'fuel-orders',
       products = 'orders',
+      employeeReport = 'orders/report',
       services = 'services-orders',
       fuelDayReport = 'employee/day-report/fuel-orders',
       serviceDayReport = 'employee/day-report/service-orders',

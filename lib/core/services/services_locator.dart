@@ -6,6 +6,16 @@ import 'package:get_it/get_it.dart';
 import '../../layout/global/auth/data/repo/auth_repo.dart';
 import '../../layout/global/auth/presentation/cubit/auth_cubit.dart';
 import '../../layout/global/settings/presentation/cubit/language_cubit.dart';
+import '../../layout/service_provider/home/data/repo/branches_repo.dart';
+import '../../layout/service_provider/home/presentation/cubit/home_cubit.dart';
+import '../../layout/service_provider/orders/data/repo/orders_repo.dart';
+import '../../layout/service_provider/orders/execution/scan/data/repo/scan_repo.dart';
+import '../../layout/service_provider/orders/execution/scan/presentation/cubit/scan_cubit.dart';
+import '../../layout/service_provider/orders/presentation/cubit/order_details_cubit.dart';
+import '../../layout/service_provider/orders/presentation/cubit/orders_cubit.dart';
+import '../../layout/service_provider/reports/data/repo/reports_repo.dart';
+import '../../layout/service_provider/reports/presentation/cubit/reports_cubit.dart';
+import '../../layout/service_provider/service_provider_bottom_nav/presentation/cubit/tab_cubit.dart';
 import '../network/api_consumer.dart';
 import '../network/end_points.dart';
 import 'session_storage.dart';
@@ -15,6 +25,18 @@ void configureDependencies({
   required String Function() language,
   required void Function() onExpired,
 }) {
+  sl.registerLazySingleton<BranchesRepo>(
+    () => BranchesRepoImpl(sl(), language),
+  );
+  sl.registerLazySingleton<OrdersRepo>(() => OrdersRepoImpl(sl(), language));
+  sl.registerLazySingleton<ReportsRepo>(() => ReportsRepoImpl(sl(), language));
+  sl.registerFactory<HomeCubit>(() => HomeCubit(sl(), sl()));
+  sl.registerFactory<OrdersCubit>(() => OrdersCubit(sl()));
+  sl.registerFactory<OrderDetailsCubit>(() => OrderDetailsCubit(sl()));
+  sl.registerFactory<ReportsCubit>(() => ReportsCubit(sl()));
+  sl.registerLazySingleton<ScanRepo>(() => ScanRepoImpl(sl(), language));
+  sl.registerFactory<ScanCubit>(() => ScanCubit(sl()));
+  sl.registerFactory<TabCubit>(() => TabCubit());
   sl.registerLazySingleton<AuthRepo>(() => AuthRepoImpl(sl(), sl(), language));
   sl.registerFactory<AuthCubit>(() => AuthCubit(sl()));
   sl.registerFactory<LanguageCubit>(LanguageCubit.new);
