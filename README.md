@@ -1,3 +1,35 @@
 # FutureHube
 
-Mobile application for Future Hub service providers in Saudi Arabia, built with Flutter for Android and iOS.
+Flutter application for Future Hub service-station attendants on Android and iOS.
+
+## Checkpoint 1
+
+The app opens on the welcome screen using the provider design from Figma. The language selector switches between Arabic, English and Urdu, applies the reading direction and remembers the selection. Arabic is the first-launch default.
+
+The foundation includes named routes, GetIt dependency injection, a Cubit with Equatable state for language changes, responsive theme tokens, form and OTP fields, and shared loading, empty, error and retry widgets. Authentication and order execution are subsequent checkpoints.
+
+## Run
+
+Use Flutter **3.50.1** with its bundled Dart **3.14.0**. The SDK version is pinned in `.fvmrc` and dependencies in `pubspec.lock`.
+
+```sh
+flutter pub get --enforce-lockfile
+flutter analyze
+flutter test
+flutter run
+```
+
+## API configuration
+
+The base origin is taken from the supplied Service Provider v2 Postman collection. To run against an authorized staging environment, pass its HTTPS origin with `--dart-define=FUTUREHUBE_API_ORIGIN=https://your-staging-host.example`. The client appends `/api/v2/service-providers/`, sends the selected language, and attaches a token from secure storage on authenticated requests. On a 401 response it invalidates only the session that made that request. The welcome screen makes no live calls.
+
+## Structure
+
+- `lib/core/` contains routing, network and session handling, validators, theming, translations and shared widgets.
+- `lib/layout/global/` contains the welcome screen and language settings.
+- `i18n/` contains complete Arabic, English and Urdu string tables.
+- `test/` contains network, validator, localization and responsive navigation tests.
+
+## Mobile checks
+
+GitHub Actions runs analysis and tests, builds a debug APK and compiles the iOS simulator app. Local iOS builds require macOS and Xcode.

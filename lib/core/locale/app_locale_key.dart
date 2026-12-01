@@ -1,0 +1,25 @@
+abstract final class AppLocaleKey {
+  static const appName = 'appName';
+  static const welcome = 'welcome';
+  static const welcomeAccent = 'welcomeAccent';
+  static const provider = 'provider';
+  static const language = 'language';
+  static const arabic = 'arabic';
+  static const english = 'english';
+  static const urdu = 'urdu';
+  static const retry = 'retry';
+  static const offline = 'offline';
+  static const timeout = 'timeout';
+  static const unauthorized = 'unauthorized';
+  static const requestFailed = 'requestFailed';
+  static const unexpectedResponse = 'unexpectedResponse';
+  static const empty = 'empty';
+  static const loading = 'loading';
+  static const otp = 'otp';
+  static const close = 'close';
+  static const selectLanguage = 'selectLanguage';
+  static const notFound = 'notFound';
+  static const back = 'back';
+  static const requestCancelled = 'requestCancelled';
+  static const otpError = 'otpError';
+}

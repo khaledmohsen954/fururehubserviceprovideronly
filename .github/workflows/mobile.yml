@@ -1,0 +1,34 @@
+name: Mobile checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-latest
+            target: android
+          - runner: macos-26
+            target: ios
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install pinned Flutter SDK
+        shell: bash
+        run: |
+          version=$(python3 -c "import json; print(json.load(open('.fvmrc'))['flutter'])")
+          git clone --depth 1 --branch "$version" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      - run: flutter pub get --enforce-lockfile
+      - if: matrix.target == 'android'
+        run: flutter analyze --no-pub && flutter test --no-pub
+      - if: matrix.target == 'android'
+        run: flutter build apk --debug --no-pub
+      - if: matrix.target == 'ios'
+        run: flutter build ios --simulator --debug --no-pub
