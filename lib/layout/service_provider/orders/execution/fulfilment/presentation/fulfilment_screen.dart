@@ -16,6 +16,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../data/model/order_model.dart';
 import 'cubit/fulfilment_cubit.dart';
 import 'widget/completion_code_section.dart';
+import 'widget/order_outcome_screen.dart';
 
 class FulfilmentScreen extends StatelessWidget {
   const FulfilmentScreen(this.order, {super.key});
@@ -74,6 +75,16 @@ class FulfilmentScreen extends StatelessWidget {
       FulfilStep.cancelled => AppLocaleKey.cancelled,
       _ => AppLocaleKey.details,
     };
+    if (s.step == FulfilStep.completed) {
+      return OrderOutcomeScreen(success: true, onDone: _done);
+    }
+    if (s.step == FulfilStep.review) {
+      return OrderOutcomeScreen(
+        success: false,
+        onDone: _done,
+        message: AppLocaleKey.checkOrders.tr(),
+      );
+    }
     return PopScope(
       canPop: !s.busy,
       child: Scaffold(

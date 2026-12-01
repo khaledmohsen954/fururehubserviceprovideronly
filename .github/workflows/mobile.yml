@@ -27,11 +27,11 @@ jobs:
           echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
       - run: flutter pub get --enforce-lockfile
       - if: matrix.target == 'android'
-        run: flutter analyze --no-pub && flutter test --no-pub
+        run: flutter analyze --no-pub && flutter test --no-pub --dart-define=FUTUREHUB_UI_PREVIEW=true
       - if: matrix.target == 'android'
-        run: flutter build apk --debug --no-pub
+        run: flutter build apk --debug --no-pub --dart-define=FUTUREHUB_UI_PREVIEW=true
       - if: matrix.target == 'ios'
-        run: flutter build ios --simulator --debug --no-pub
+        run: flutter build ios --simulator --debug --no-pub --dart-define=FUTUREHUB_UI_PREVIEW=true
       - name: Save installable Android test build
         if: matrix.target == 'android'
         uses: actions/upload-artifact@v7

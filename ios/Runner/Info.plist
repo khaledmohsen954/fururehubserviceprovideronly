@@ -9,7 +9,7 @@
 	<key>NSCameraUsageDescription</key>
 	<string>Scan the driver code and capture service evidence.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Attach the vehicle or odometer photo to a service order.</string>
+	<string>Select a photo for the profile preview.</string>
 	<key>CFBundleDisplayName</key>
 	<string>FutureHube</string>
 	<key>CFBundleExecutable</key>

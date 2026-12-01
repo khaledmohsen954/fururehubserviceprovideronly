@@ -29,8 +29,10 @@ abstract final class AppTextStyle {
       textD16B(c).copyWith(fontSize: 24.sp.clamp(22.0, 34.0), height: 1.5);
   static TextStyle accentHeadline(BuildContext c) =>
       headline(c).copyWith(backgroundColor: AppColor.highlight(c));
-  static TextStyle buttonStyle(BuildContext c) => Theme.of(c)
-      .textTheme
-      .labelLarge!
-      .copyWith(fontWeight: FontWeight.w700, fontSize: 14.sp.clamp(14.0, 19.0));
+  static TextStyle buttonStyle(BuildContext c) =>
+      Theme.of(c).textTheme.labelLarge!.copyWith(
+        color: Theme.of(c).colorScheme.onPrimary,
+        fontWeight: FontWeight.w700,
+        fontSize: 14.sp.clamp(14.0, 19.0),
+      );
 }

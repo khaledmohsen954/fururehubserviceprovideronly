@@ -7,6 +7,7 @@ import 'package:futurehube/core/locale/app_locales.dart';
 import 'package:futurehube/core/network/end_points.dart';
 import 'package:futurehube/core/services/services_locator.dart';
 import 'package:futurehube/core/services/session_storage.dart';
+import 'package:futurehube/layout/global/auth/presentation/view/account_screen.dart';
 import 'package:futurehube/layout/service_provider/orders/execution/fulfilment/data/repo/pump_journal.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -125,6 +126,16 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('91'), findsOneWidget);
       await tester.tap(find.text('More').last);
+      await tester.pumpAndSettle();
+      final menuList = find.descendant(
+        of: find.byType(AccountScreen),
+        matching: find.byType(ListView),
+      );
+      await tester.dragUntilVisible(
+        find.text('Sign out').hitTestable(),
+        menuList,
+        const Offset(0, -180),
+      );
       await tester.pumpAndSettle();
       await tester.tap(find.text('Sign out'));
       await tester.pumpAndSettle();

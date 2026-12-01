@@ -14,7 +14,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../cubit/tab_cubit.dart';
 
 class ProviderNavBar extends StatelessWidget {
-  const ProviderNavBar({super.key, required this.index});
+  const ProviderNavBar({super.key, required this.index, this.onTab});
+  final ValueChanged<int>? onTab;
   final int index;
   static const _labels = [
         AppLocaleKey.home,
@@ -36,7 +37,8 @@ class ProviderNavBar extends StatelessWidget {
         button: true,
         selected: n == index,
         child: InkWell(
-          onTap: () => context.read<TabCubit>().select(n),
+          onTap: () =>
+              onTab == null ? context.read<TabCubit>().select(n) : onTab!(n),
           child: Padding(
             padding: EdgeInsetsDirectional.symmetric(vertical: 8.h),
             child: Column(

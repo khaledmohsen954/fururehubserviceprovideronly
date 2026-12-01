@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
 abstract final class AppColor {
+  static const outcomeGreen = Color(0xff008000), outcomeRed = Color(0xffDC3434);
+  static const avatarBackdrop = Color(0xFFBDD6FF);
   static const brand = Color(0xFF54217E),
       ink = Color(0xFF15131A),
       muted = Color(0xFF666666),

@@ -17,6 +17,8 @@ abstract final class NavigatorMethods {
   );
   static Future<T?> pushNamedAndRemoveUntil<T extends Object?>(String name) =>
       key.currentState!.pushNamedAndRemoveUntil<T>(name, (_) => false);
+  static void returnTo(String name) =>
+      key.currentState!.popUntil((r) => r.settings.name == name || r.isFirst);
   static void back<T extends Object?>([T? value]) =>
       key.currentState!.pop<T>(value);
   static OverlayEntry? _overlay;

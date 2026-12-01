@@ -15,6 +15,12 @@ Attendants can create fuel orders after choosing an assigned driver, compatible 
 
 The collection supplies request shapes and no authenticated response examples. Odometer checks run when requested by vehicle flags. The v2 creation body carries only driver, vehicle, fuel, quantity and total price. Short orders can be created, while reference-only completion awaits confirmation of its v2 contract. Account activation/recovery, profile changes, notifications, support, account deletion and an NFC tag encoding are outside the supplied collection. No credentials are stored in the repository.
 
+## Review the new screens
+
+The Android debug artifact includes a **Design preview** button on the welcome screen. It opens the activation and password-recovery journeys, account editor and photo picker, notifications, rewards, support, policy, deletion and short-order outcome designs without a station account. The empty and sample states for rewards and notifications can be switched from the top menu. Sample data is labelled. Draft forms remain on the device and do not submit account, support or order changes. Legal text and support channels shown in the design require editorial approval.
+
+To open the same review build locally, run `flutter run --dart-define=FUTUREHUB_UI_PREVIEW=true`. The gallery is debug-only. Normal sign-in, scanning and order execution still use their existing authenticated routes.
+
 ## Run
 
 Use Flutter **3.50.1** with its bundled Dart **3.14.0**. The SDK version is pinned in `.fvmrc` and dependencies in `pubspec.lock`.

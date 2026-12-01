@@ -112,6 +112,20 @@ class _CredentialsState extends State<CredentialsSection> {
                   : null,
             ),
           ],
+          TextButton(
+            onPressed: state.login.isLoading
+                ? null
+                : () => NavigatorMethods.pushNamed(
+                    passwordStep ? RoutesName.recover : RoutesName.activate,
+                    arguments: mobile.text,
+                  ),
+            child: Text(
+              (passwordStep
+                      ? AppLocaleKey.forgotPassword
+                      : AppLocaleKey.firstAccess)
+                  .tr(),
+            ),
+          ),
           if (state.accounts.isNotEmpty && passwordStep) ...[
             Gap(12.h),
             Text(

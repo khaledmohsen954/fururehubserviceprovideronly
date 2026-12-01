@@ -1,5 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:futurehube/core/routes/routes_name.dart';
 import 'package:futurehube/core/services/services_locator.dart';
+import 'package:futurehube/core/utils/navigator_methods.dart';
 import 'package:futurehube/layout/global/auth/data/model/auth_model.dart';
 import 'package:futurehube/layout/global/auth/presentation/view/account_screen.dart';
 import 'package:futurehube/layout/service_provider/home/presentation/cubit/home_cubit.dart';
@@ -15,6 +17,14 @@ import 'widget/provider_nav_bar.dart';
 
 class ProviderShell extends StatelessWidget {
   const ProviderShell({super.key, required this.profile});
+  static final shellKey = GlobalKey();
+  static void returnToTab(int index) {
+    final context = shellKey.currentContext;
+    if (context == null) return;
+    context.read<TabCubit>().select(index);
+    NavigatorMethods.returnTo(RoutesName.account);
+  }
+
   final ProviderProfile profile;
   @override
   Widget build(BuildContext c) {

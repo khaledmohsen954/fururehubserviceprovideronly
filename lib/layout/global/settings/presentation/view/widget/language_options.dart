@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:futurehube/core/locale/app_locales.dart';
 import 'package:futurehube/core/theme/app_container_decoration.dart';
 import 'package:futurehube/core/theme/app_text_style.dart';
+import 'package:futurehube/core/utils/app_images.dart';
 import 'package:futurehube/core/utils/feedback_methods.dart';
 import 'package:futurehube/core/utils/navigator_methods.dart';
 import 'package:material_ui/material_ui.dart';
@@ -30,6 +31,15 @@ class LanguageOptions extends StatelessWidget {
             child: Ink(
               decoration: appContainerDecoration(context),
               child: ListTile(
+                leading: Image.asset(
+                  switch (locale.languageCode) {
+                    'ar' => AppImages.flagAr,
+                    'ur' => AppImages.flagUr,
+                    _ => AppImages.flagEn,
+                  },
+                  width: 28.r,
+                  height: 24.r,
+                ),
                 title: Text(
                   AppLocales.names[locale]!.tr(),
                   style: AppTextStyle.textD16B(context),
